@@ -1,0 +1,17 @@
+[
+  {
+    "cas": "107-06-2",
+    "name": "1,2-Dichloroethane",
+    "molecular_formula": "C2H4Cl2",
+    "molecular_weight": 98.96,
+    "melting_point": "-35.7°C",
+    "boiling_point": "83.5°C",
+    "log_kow": 1.48,
+    "water_solubility": "8690 mg/L",
+    "moa": "Narcosis mode of action. Disrupts cell membrane fluidity through non-polar interactions.",
+    "fet_lc50": 142.3,
+    "fet_unit": "mg/L",
+    "fet_endpoint": "96h-LC50",
+    "image": "images/107-06-2.png"
+  }
+]
