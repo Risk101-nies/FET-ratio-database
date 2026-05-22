@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FET Chemical Database</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Zebrafish Embryotoxicity Chemical Database</h1>
+    <p class="subtitle">
+      70 chemicals with physicochemical properties, mode of action, and FET results
+    </p>
+  </header>
+
+  <main>
+
+    <!-- Search bar -->
+    <section class="search-box">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search by CAS number, e.g. 107-06-2"
+      />
+      <button onclick="searchChem()">Search</button>
+    </section>
+
+    <!-- Error message shown when CAS number is not found -->
+    <p id="error-msg" style="color:red; display:none;">
+      CAS number not found. Please check your input.
+    </p>
+
+    <!-- About section -->
+    <section class="intro">
+      <h2>About This Database</h2>
+      <p>
+        This database contains 70 chemicals tested in zebrafish embryo toxicity
+        (FET) assays. For each compound, we provide basic physicochemical
+        properties, mode of action (MoA) classification, and experimental
+        LC50 values. Data source: [your reference here].
+      </p>
+    </section>
+
+    <!-- Chemical card grid -->
+    <section class="chem-list">
+      <h2>All Chemicals</h2>
+      <div id="cards-container"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 [Your Name] | Data for academic use only</p>
+  </footer>
+
+  <script>
+    let chemData = [];
+
+    // Load chemical data from JSON file
+    fetch('chemicals.json')
+      .then(response => response.json())
+      .then(data => {
+        chemData = data;
+        renderCards(data);
+      });
+
+    // Render all chemicals as clickable cards
+    function renderCards(data) {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = data.map(c => `
+        <div class="card" onclick="window.location='chemical.html?cas=${c.cas}'">
+          <div class="card-cas">${c.cas}</div>
+          <div class="card-name">${c.name}</div>
+          <div class="card-lc50">LC50: ${c.fet_lc50} ${c.fet_unit}</div>
+        </div>
+      `).join('');
+    }
+
+    // Search by CAS number and redirect to detail page
+    function searchChem() {
+      const query = document.getElementById('search-input').value.trim();
+      const found = chemData.find(c => c.cas === query);
+      const errMsg = document.getElementById('error-msg');
+      if (found) {
+        errMsg.style.display = 'none';
+        window.location = 'chemical.html?cas=' + found.cas;
+      } else {
+        errMsg.style.display = 'block';
+      }
+    }
+
+    // Allow pressing Enter to trigger search
+    document.getElementById('search-input')
+      .addEventListener('keypress', e => {
+        if (e.key === 'Enter') searchChem();
+      });
+  </script>
+
+</body>
+</html>
